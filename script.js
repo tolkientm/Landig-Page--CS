@@ -8,7 +8,7 @@
   /* ---------- CONFIGURAÇÃO ---------- */
   var CONFIG = {
     // Número no formato internacional, só dígitos (55 + DDD + número)
-    whatsappNumero: '5527999983156',
+    whatsappNumero: '5527999519517',
     // Mensagem DISCRETA: fica visível no celular do cliente, por isso não cita o tipo de crime.
     whatsappMensagem: 'Olá, vim pelo site. Preciso de um atendimento sigiloso sobre um caso criminal.',
     // Acrescenta "(Protocolo: DP-XXXXX)" no fim da mensagem. O código liga a conversa
