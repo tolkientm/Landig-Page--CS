@@ -644,3 +644,57 @@ p:last-child { margin-bottom: 0; }
   .whatsapp-float { padding: 0; width: 60px; justify-content: center; }
   .whatsapp-float__label { display: none; }
 }
+
+/* ---------- Links do rodapé ---------- */
+.footer__links a { color: var(--gold-soft); text-underline-offset: 3px; }
+.footer__links a:hover { color: var(--white); }
+
+/* ---------- Aviso de cookies (LGPD) ---------- */
+.cookie-bar {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  max-width: 440px;
+  background: var(--navy-900);
+  color: rgba(255,255,255,.86);
+  border: 1px solid var(--navy-700);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.3);
+  font-size: .88rem;
+  line-height: 1.5;
+}
+.cookie-bar[hidden] { display: none; }
+.cookie-bar__text { margin: 0 0 12px; }
+.cookie-bar__text a { color: var(--gold-soft); text-underline-offset: 3px; }
+.cookie-bar__btns { display: flex; gap: 10px; justify-content: flex-end; }
+.cookie-bar__btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font: 700 .85rem var(--font-body);
+  cursor: pointer;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,.35);
+}
+.cookie-bar__btn--ok { background: var(--white); color: var(--navy-900); border-color: var(--white); }
+.cookie-bar__btn:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 2px; }
+
+/* ---------- Página de privacidade ---------- */
+.legal-top { background: var(--navy-900); padding: 22px 0; }
+.legal-top .brand__logo { height: 64px; }
+.legal { padding: 56px 0 88px; }
+.legal h1 { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--navy-800); margin-bottom: .5rem; }
+.legal h2 { font-family: var(--font-head); font-weight: 600; font-size: 1.3rem; color: var(--navy-800); margin: 2.2rem 0 .7rem; }
+.legal p, .legal li { color: var(--muted); }
+.legal ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+.legal li { margin-bottom: .4rem; }
+.legal__date { font-size: .88rem; }
+.legal__back { display: inline-block; margin-top: 2.5rem; font-weight: 700; color: var(--navy-800); text-underline-offset: 4px; }
+
+@media (max-width: 720px) {
+  .cookie-bar { left: 10px; right: 10px; bottom: 10px; max-width: none; }
+  .cookie-bar__btns .cookie-bar__btn { flex: 1; }
+}

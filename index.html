@@ -28,12 +28,44 @@
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
 
-  <!--
-    GOOGLE TAG MANAGER / GOOGLE ADS
-    Cole aqui o snippet do GTM (parte do <head>) ou a tag global do Google Ads.
-    O script.js envia o evento "whatsapp_click" (com lp: "crimes_sexuais") para o
-    dataLayer a cada clique em botão de WhatsApp — use-o como acionador de conversão.
-  -->
+  <!-- =========================================================
+       RASTREAMENTO: Consent Mode v2 + Google Tag Manager
+       1) Troque GTM-XXXXXXX pelo ID do seu contêiner (aqui e no <noscript> logo após o <body>).
+       2) Google Ads é configurado DENTRO do GTM (veja GUIA-CONFIGURACAO.md).
+       ========================================================= -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+
+    /* Consentimento (LGPD). Modelo opt-out: mede por padrão e respeita quem clicar em "Recusar".
+       Para exigir aceite antes de medir, troque PADRAO para 'denied'. */
+    (function () {
+      var PADRAO = 'granted';
+      var escolha = null;
+      try { escolha = localStorage.getItem('dp_consent'); } catch (e) {}
+      var v = escolha || PADRAO;
+      gtag('consent', 'default', {
+        ad_storage: v,
+        ad_user_data: v,
+        analytics_storage: v,
+        ad_personalization: 'denied',  /* remarketing não é permitido para temas criminais no Google Ads */
+        wait_for_update: 500
+      });
+      gtag('set', 'ads_data_redaction', v === 'denied');
+      gtag('set', 'url_passthrough', true);
+    })();
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function (w, d, s, l, i) {
+      if (/X{4,}/.test(i)) return; /* não carrega enquanto o ID for o de exemplo */
+      w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-XXXXXXX');
+  </script>
+  <!-- Fim Google Tag Manager -->
 
   <!-- Dados estruturados para o Google -->
   <script type="application/ld+json">
@@ -47,7 +79,7 @@
     "areaServed": ["Vila Velha", "Vitória", "Serra", "Cariacica", "Espírito Santo"],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Av. Jerônimo Monteiro, 1289, sala 305, Ed. Elaine, Centro",
+      "streetAddress": "Av. Jerônimo Monteiro, 1289, salas 305 e 304, Ed. Elaine, Centro",
       "addressLocality": "Vila Velha",
       "addressRegion": "ES",
       "postalCode": "29100-400",
@@ -57,6 +89,8 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) — troque GTM-XXXXXXX pelo mesmo ID do <head> -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- Cabeçalho mínimo: apenas logo, sem menu (uma única saída: WhatsApp) -->
   <header class="topbar">
@@ -123,20 +157,20 @@
         <div class="cards">
           <article class="card reveal">
             <div class="card__icon"><svg aria-hidden="true"><use href="#icon-scale"></use></svg></div>
-            <h3 class="card__title">Estupro (Art. 213 do CP)</h3>
+            <h3 class="card__title">Art. 213 do Código Penal</h3>
             <p class="card__text">Defesa em inquéritos e ações penais, com análise rigorosa das provas, dos depoimentos, dos laudos periciais e da cronologia dos fatos narrados.</p>
           </article>
 
           <article class="card reveal">
             <div class="card__icon"><svg aria-hidden="true"><use href="#icon-shield"></use></svg></div>
-            <h3 class="card__title">Estupro de Vulnerável (Art. 217-A)</h3>
-            <p class="card__text">Atuação técnica em casos de alta complexidade, com acompanhamento de escuta especializada, depoimento especial e perícias psicológicas.</p>
+            <h3 class="card__title">Art. 217-A do Código Penal</h3>
+            <p class="card__text">Atuação técnica em casos de alta complexidade, com análise criteriosa das provas, dos laudos e das perícias produzidos na investigação.</p>
           </article>
 
           <article class="card reveal">
             <div class="card__icon"><svg aria-hidden="true"><use href="#icon-alert"></use></svg></div>
-            <h3 class="card__title">Importunação e Assédio Sexual</h3>
-            <p class="card__text">Defesa em acusações de importunação sexual (Art. 215-A) e assédio sexual (Art. 216-A), inclusive em contexto de trabalho ou ambiente digital.</p>
+            <h3 class="card__title">Importunação e Assédio (Arts. 215-A e 216-A)</h3>
+            <p class="card__text">Defesa em acusações de importunação e de assédio, inclusive em contexto de trabalho ou ambiente digital.</p>
           </article>
 
           <article class="card reveal">
@@ -358,8 +392,9 @@
       <img src="images/logo-branco.webp" alt="David Passos Advocacia" class="footer__logo" width="520" height="393" loading="lazy">
       <p class="footer__brand"><strong>David Passos Advocacia</strong> | OAB/ES 11.675</p>
       <p>Vila Velha – Espírito Santo | Atendimento em toda a Grande Vitória e Online</p>
-      <p class="footer__address">Av. Jerônimo Monteiro, 1289 – sala 305, Ed. Elaine, Centro, Vila Velha/ES – CEP 29100-400</p>
+      <p class="footer__address">Av. Jerônimo Monteiro, 1289 – salas 305 e 304, Ed. Elaine, Centro, Vila Velha/ES – CEP 29100-400</p>
       <p class="footer__disclaimer">Este site tem caráter meramente informativo, nos termos do Código de Ética e Disciplina da OAB, e não constitui promessa de resultado. Cada caso depende de análise técnica individualizada.</p>
+      <p class="footer__links"><a href="privacidade.html">Política de Privacidade e Cookies</a></p>
       <p class="footer__copy">© <span id="ano"></span> David Passos Advocacia. Todos os direitos reservados.</p>
     </div>
   </footer>
@@ -369,6 +404,15 @@
     <svg aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
     <span class="whatsapp-float__label">Atendimento sigiloso</span>
   </a>
+
+  <!-- Aviso de cookies (LGPD) -->
+  <div class="cookie-bar" id="cookieBar" role="region" aria-label="Aviso de cookies" hidden>
+    <p class="cookie-bar__text">Usamos cookies apenas para medir o desempenho dos nossos anúncios. Nenhuma informação sobre o seu caso é coletada pelo site. <a href="privacidade.html">Saiba mais</a></p>
+    <div class="cookie-bar__btns">
+      <button type="button" class="cookie-bar__btn" data-consent="denied">Recusar</button>
+      <button type="button" class="cookie-bar__btn cookie-bar__btn--ok" data-consent="granted">Aceitar</button>
+    </div>
+  </div>
 
   <!-- Ícones SVG (sprite) -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
