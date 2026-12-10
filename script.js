@@ -13,7 +13,7 @@
     whatsappMensagem: 'Olá, vim pelo site. Preciso de um atendimento sigiloso sobre um caso criminal.',
     // Acrescenta "(Protocolo: DP-XXXXX)" no fim da mensagem. O código liga a conversa
     // do WhatsApp ao clique do anúncio (GCLID) na planilha de leads.
-    incluirProtocolo: true,
+    incluirProtocolo: false,
     // Identifica esta LP nos relatórios
     landingPage: 'crimes_sexuais',
     // OPCIONAL: URL do Web App do Google Apps Script (arquivo planilha-leads.gs).
